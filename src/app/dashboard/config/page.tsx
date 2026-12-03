@@ -107,6 +107,7 @@ export default async function ConfigPage() {
             updatePromptEnabled={config.featureFlags.updatePromptEnabled}
             ratingPromptEnabled={config.featureFlags.ratingPromptEnabled}
             decentroPayoutsEnabled={Boolean(config.featureFlags.decentroPayoutsEnabled)}
+            upiPayoutsEnabled={Boolean(config.featureFlags.upiPayoutsEnabled)}
           />
         </Section>
       </Category>
