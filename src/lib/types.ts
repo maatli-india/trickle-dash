@@ -181,6 +181,7 @@ export type EffectiveConfig = {
     updatePromptEnabled: boolean;
     ratingPromptEnabled: boolean;
     decentroPayoutsEnabled?: boolean;
+    upiPayoutsEnabled?: boolean;
   };
   parcelSafety: {
     maxDeclaredValue: number;

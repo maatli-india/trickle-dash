@@ -24,6 +24,7 @@ export async function updateFeatureFlagsAction(_prev: ActionState, formData: For
       updatePromptEnabled: formData.get("updatePromptEnabled") === "on",
       ratingPromptEnabled: formData.get("ratingPromptEnabled") === "on",
       decentroPayoutsEnabled: formData.get("decentroPayoutsEnabled") === "on",
+      upiPayoutsEnabled: formData.get("upiPayoutsEnabled") === "on",
     });
   } catch (error) {
     return { error: error instanceof Error ? error.message : "Could not update feature flags." };

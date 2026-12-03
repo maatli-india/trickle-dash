@@ -20,6 +20,7 @@ export function FeatureFlagsForm({
   updatePromptEnabled,
   ratingPromptEnabled,
   decentroPayoutsEnabled,
+  upiPayoutsEnabled,
 }: {
   userKYCAadhaar: boolean;
   userPhotoVerification: boolean;
@@ -36,6 +37,7 @@ export function FeatureFlagsForm({
   updatePromptEnabled: boolean;
   ratingPromptEnabled: boolean;
   decentroPayoutsEnabled: boolean;
+  upiPayoutsEnabled: boolean;
 }) {
   const [state, formAction] = useActionState(updateFeatureFlagsAction, undefined);
 
@@ -265,6 +267,20 @@ export function FeatureFlagsForm({
           type="checkbox"
           name="decentroPayoutsEnabled"
           defaultChecked={decentroPayoutsEnabled}
+          className="mt-1 h-5 w-5 accent-[var(--color-accent)]"
+        />
+      </label>
+      <label className="flex items-start justify-between gap-4 rounded-xl border border-border p-4">
+        <span>
+          <span className="block font-body text-sm font-medium text-ink">UPI payouts</span>
+          <span className="mt-1 block font-body text-xs text-muted">
+            Lets travellers choose a UPI ID instead of a bank account for their payouts (Account → Payments → Add). Their payouts are then sent by UPI through Decentro. Turn on only once Decentro has enabled UPI payouts on our account. Off by default.
+          </span>
+        </span>
+        <input
+          type="checkbox"
+          name="upiPayoutsEnabled"
+          defaultChecked={upiPayoutsEnabled}
           className="mt-1 h-5 w-5 accent-[var(--color-accent)]"
         />
       </label>
