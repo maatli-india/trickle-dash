@@ -1,14 +1,19 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { markPayoutFailedAction, markPayoutPaidAction } from "@/lib/actions/payouts";
+import { markPayoutFailedAction, markPayoutPaidAction, refreshPayoutStatusAction } from "@/lib/actions/payouts";
 import { SubmitButton } from "@/components/SubmitButton";
 import type { ActionState } from "@/lib/actions/config";
 
 const FIELD = "w-full rounded-lg border border-border bg-surface px-2.5 py-1.5 font-body text-xs text-ink outline-none focus:border-accent";
 
-export function PayoutActionRow({ payoutId }: { payoutId: string }) {
+// viaDecentro: the transfer was sent through Decentro, so the first action
+// is "Check status" (Decentro decides paid/failed); the manual buttons stay
+// as an override — the server refuses "Mark failed" while Decentro still
+// shows the transfer pending, so a payout can never be paid twice.
+export function PayoutActionRow({ payoutId, viaDecentro = false }: { payoutId: string; viaDecentro?: boolean }) {
   const [mode, setMode] = useState<"paid" | "failed" | null>(null);
+  const [refreshState, refreshAction] = useActionState<ActionState, FormData>(refreshPayoutStatusAction, undefined);
   const [paidState, paidAction] = useActionState<ActionState, FormData>(markPayoutPaidAction, undefined);
   const [failedState, failedAction] = useActionState<ActionState, FormData>(markPayoutFailedAction, undefined);
 
@@ -44,6 +49,13 @@ export function PayoutActionRow({ payoutId }: { payoutId: string }) {
 
   return (
     <div className="flex items-center gap-3">
+      {viaDecentro ? (
+        <form action={refreshAction} className="flex items-center gap-2">
+          <input type="hidden" name="id" value={payoutId} />
+          <SubmitButton className="whitespace-nowrap">Check status</SubmitButton>
+          {refreshState?.error ? <span className="font-body text-xs text-danger">{refreshState.error}</span> : null}
+        </form>
+      ) : null}
       <button type="button" onClick={() => setMode("paid")} className="font-body text-xs font-medium text-success hover:underline">
         Mark paid
       </button>

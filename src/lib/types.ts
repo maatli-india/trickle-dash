@@ -180,6 +180,7 @@ export type EffectiveConfig = {
     forceUpdateEnabled: boolean;
     updatePromptEnabled: boolean;
     ratingPromptEnabled: boolean;
+    decentroPayoutsEnabled?: boolean;
   };
   parcelSafety: {
     maxDeclaredValue: number;
@@ -536,6 +537,22 @@ export type Payout = {
   utr?: string;
   markedPaidByAdminId?: string;
   failureReason?: string;
+  // Set when the payout was sent through Decentro's payout API.
+  provider?: "decentro";
+  providerReferenceId?: string;
+  providerTxnId?: string;
+  providerAttempts?: number;
+  providerMessage?: string;
+  providerCheckedAt?: string;
   createdAt: string;
   updatedAt: string;
 };
+
+// One payout's outcome of "Pay via Decentro".
+export type PayoutDisburseResult = {
+  id: string;
+  status: PayoutStatus | "on_hold" | "";
+  sent: boolean;
+  message?: string;
+};
+
