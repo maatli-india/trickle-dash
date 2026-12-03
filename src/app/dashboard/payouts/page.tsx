@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { apiGet } from "@/lib/api";
-import type { Paged, Payout } from "@/lib/types";
+import type { EffectiveConfig, Paged, Payout } from "@/lib/types";
 import { Pagination } from "@/components/Pagination";
 import { StatCard } from "@/components/StatCard";
 import { formatDateTime, formatMoney } from "@/lib/format";
@@ -40,20 +40,25 @@ export default async function PayoutsPage({
   const listPath =
     tab === "due" ? `/v1/admin/payouts/due?page=${page}&limit=20` : `/v1/admin/payouts?status=${tab}&page=${page}&limit=20`;
 
-  const [paged, dueCount, exportedCount, failedCount] = await Promise.all([
+  const [paged, dueCount, exportedCount, failedCount, config] = await Promise.all([
     apiGet<Paged<Payout>>(listPath),
     count("/v1/admin/payouts/due?limit=1"),
     count("/v1/admin/payouts?status=exported&limit=1"),
     count("/v1/admin/payouts?status=failed&limit=1"),
+    apiGet<EffectiveConfig>("/v1/admin/config").catch(() => null),
   ]);
+
+  // "Pay via Decentro" shows with the flag on. If the server has no
+  // Decentro configuration, sending answers with a clear error instead.
+  const decentroEnabled = Boolean(config?.featureFlags.decentroPayoutsEnabled);
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-2xl font-semibold text-ink">Payouts</h1>
         <p className="mt-1 font-body text-sm text-muted">
-          Traveller earnings owed for completed deliveries — export the weekly RBL bulk-upload file here, then confirm each transfer
-          once it&rsquo;s done.
+          Traveller earnings owed for completed deliveries — pay them via Decentro (instant bank transfer, confirmed automatically)
+          or export the bank bulk-upload file and confirm each transfer once it&rsquo;s done.
         </p>
       </div>
 
@@ -78,7 +83,7 @@ export default async function PayoutsPage({
       </div>
 
       {tab === "due" ? (
-        <DuePayoutsTable payouts={paged.items} />
+        <DuePayoutsTable payouts={paged.items} decentroEnabled={decentroEnabled} />
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-border bg-surface">
           <table className="w-full text-left">
@@ -108,7 +113,14 @@ export default async function PayoutsPage({
               ) : (
                 paged.items.map((payout) => (
                   <tr key={payout.id} className="border-b border-border last:border-0 hover:bg-surface-muted">
-                    <td className="px-4 py-3 font-body text-sm text-ink">{payout.travelerName || payout.travelerUserId}</td>
+                    <td className="px-4 py-3 font-body text-sm text-ink">
+                      {payout.travelerName || payout.travelerUserId}
+                      {payout.provider === "decentro" ? (
+                        <span className="ml-2 rounded-full bg-info-surface px-2 py-0.5 font-label text-[10px] font-semibold uppercase text-info">
+                          Decentro
+                        </span>
+                      ) : null}
+                    </td>
                     <td className="px-4 py-3 font-body text-xs text-muted">{payout.route || "—"}</td>
                     <td className="px-4 py-3 font-body text-sm text-ink">{formatMoney(Math.round(payout.amount * 100), "INR")}</td>
                     {tab === "exported" ? (
@@ -128,7 +140,10 @@ export default async function PayoutsPage({
                     ) : null}
                     {tab === "exported" ? (
                       <td className="px-4 py-3">
-                        <PayoutActionRow payoutId={payout.id} />
+                        <PayoutActionRow payoutId={payout.id} viaDecentro={payout.provider === "decentro"} />
+                        {payout.provider === "decentro" && payout.providerMessage ? (
+                          <span className="mt-1 block font-body text-xs text-muted">Decentro: {payout.providerMessage}</span>
+                        ) : null}
                       </td>
                     ) : null}
                   </tr>

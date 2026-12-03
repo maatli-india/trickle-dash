@@ -19,6 +19,7 @@ export function FeatureFlagsForm({
   forceUpdateEnabled,
   updatePromptEnabled,
   ratingPromptEnabled,
+  decentroPayoutsEnabled,
 }: {
   userKYCAadhaar: boolean;
   userPhotoVerification: boolean;
@@ -34,6 +35,7 @@ export function FeatureFlagsForm({
   forceUpdateEnabled: boolean;
   updatePromptEnabled: boolean;
   ratingPromptEnabled: boolean;
+  decentroPayoutsEnabled: boolean;
 }) {
   const [state, formAction] = useActionState(updateFeatureFlagsAction, undefined);
 
@@ -249,6 +251,20 @@ export function FeatureFlagsForm({
           type="checkbox"
           name="ratingPromptEnabled"
           defaultChecked={ratingPromptEnabled}
+          className="mt-1 h-5 w-5 accent-[var(--color-accent)]"
+        />
+      </label>
+      <label className="flex items-start justify-between gap-4 rounded-xl border border-border p-4">
+        <span>
+          <span className="block font-body text-sm font-medium text-ink">Decentro payouts</span>
+          <span className="mt-1 block font-body text-xs text-muted">
+            Adds &quot;Pay via Decentro&quot; to Payouts → Due: each selected payout is sent as an instant IMPS bank transfer from the Decentro account, and marked paid with the bank&apos;s UTR when the bank confirms. Turning this off stops new transfers only — ones already sent still settle. The manual bank file keeps working either way. Off by default.
+          </span>
+        </span>
+        <input
+          type="checkbox"
+          name="decentroPayoutsEnabled"
+          defaultChecked={decentroPayoutsEnabled}
           className="mt-1 h-5 w-5 accent-[var(--color-accent)]"
         />
       </label>
