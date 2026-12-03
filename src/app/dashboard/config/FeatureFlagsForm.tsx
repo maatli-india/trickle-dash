@@ -256,9 +256,9 @@ export function FeatureFlagsForm({
       </label>
       <label className="flex items-start justify-between gap-4 rounded-xl border border-border p-4">
         <span>
-          <span className="block font-body text-sm font-medium text-ink">Decentro payouts</span>
+          <span className="block font-body text-sm font-medium text-ink">Automatic payouts (Decentro)</span>
           <span className="mt-1 block font-body text-xs text-muted">
-            Adds &quot;Pay via Decentro&quot; to Payouts → Due: each selected payout is sent as an instant IMPS bank transfer from the Decentro account, and marked paid with the bank&apos;s UTR when the bank confirms. Turning this off stops new transfers only — ones already sent still settle. The manual bank file keeps working either way. Off by default.
+            Pays travellers automatically: about a minute after a delivery completes, its payout is sent as an instant IMPS bank transfer from the Decentro account and marked paid with the bank&apos;s UTR (or as soon as the traveller adds a bank account). Disputed or refunded deliveries are held; failed transfers wait in Payouts → Due for &quot;Pay via Decentro&quot;. Turning this off stops new transfers only — ones already sent still settle. Off by default.
           </span>
         </span>
         <input

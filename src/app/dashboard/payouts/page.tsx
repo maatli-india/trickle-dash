@@ -57,8 +57,9 @@ export default async function PayoutsPage({
       <div>
         <h1 className="font-display text-2xl font-semibold text-ink">Payouts</h1>
         <p className="mt-1 font-body text-sm text-muted">
-          Traveller earnings owed for completed deliveries — pay them via Decentro (instant bank transfer, confirmed automatically)
-          or export the bank bulk-upload file and confirm each transfer once it&rsquo;s done.
+          Traveller earnings owed for completed deliveries. With automatic payouts on, each one is sent via Decentro about a minute
+          after the delivery completes; what&rsquo;s left here is waiting for a bank account, held, or failed (retry with &ldquo;Pay via
+          Decentro&rdquo;). The bank bulk-upload file still works as a fallback.
         </p>
       </div>
 
